@@ -120,6 +120,10 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.camera.full.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.full.xml \
     frameworks/native/data/etc/android.hardware.camera.raw.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.raw.xml
 
+# Moto Camera 4 (Deivid21)
+TARGET_MOTCAMERA4 := tundra
+$(call inherit-product, vendor/motorola/MotCamera4-lahaina/motcamera4.mk)
+
 # Device ID attestation
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.software.device_id_attestation.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.device_id_attestation.xml
@@ -355,10 +359,10 @@ PRODUCT_COPY_FILES += \
 PRODUCT_ENFORCE_RRO_TARGETS := *
 
 PRODUCT_PACKAGES += \
-    FrameworksResOverlay \
-    SettingsOverlay \
-    SettingsProviderOverlay \
-    SystemUIOverlay \
+    FrameworksResOverlayTundra \
+    SettingsOverlayTundra \
+    SettingsProviderOverlayTundra \
+    SystemUIOverlayTundra \
     TurboPowerSettingsOverlay \
     TurboPowerSystemUIOverlay
 
@@ -459,7 +463,7 @@ PRODUCT_PACKAGES += \
     qti-telephony-utils-prd \
     qti_telephony_utils.xml \
     qti_telephony_utils_prd.xml \
-    TelephonyOverlay \
+    TelephonyOverlayTundra \
     telephony-ext
 
 PRODUCT_BOOT_JARS += \
@@ -542,7 +546,7 @@ PRODUCT_PACKAGES += \
     hostapd \
     libwifi-hal-qcom \
     libwpa_client \
-    WifiOverlay \
+    WifiOverlayTundra \
     wpa_cli \
     wpa_supplicant \
     wpa_supplicant.conf
