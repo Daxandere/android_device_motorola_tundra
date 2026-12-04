@@ -49,7 +49,7 @@ verify_pasr_support()
 start_msm_irqbalance()
 {
          if [ -f /vendor/bin/msm_irqbalance ]; then
-                start vendor.msm_irqbalance
+                : # start vendor.msm_irqbalance disabled: service removed (Linux 6.18 rq-stats loop)
          fi
 }
 start_msm_irqbalance

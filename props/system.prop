@@ -46,6 +46,9 @@ persist.dbg.vt_avail_ovr=1
 persist.dbg.wfc_avail_ovr=1
 ro.qcom.ims.use_moto_vt_ext=true
 
+# Input
+persist.device_config.input_native_boot.palm_rejection_enabled=false
+
 # Media
 media.stagefright.thumbnail.prefer_hw_codecs=true
 

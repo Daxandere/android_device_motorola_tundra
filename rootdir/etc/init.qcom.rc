@@ -551,11 +551,12 @@ service profiler_daemon /system/bin/profiler_daemon
     group root
     disabled
 
-service vendor.msm_irqbalance /vendor/bin/msm_irqbalance -f /system/vendor/etc/msm_irqbalance.conf
-    class core
-    user root
-    group root
-    disabled
+# Disabled: legacy msm_irqbalance fails on Linux 6.18 (missing rq-stats nodes) and loops.
+#service vendor.msm_irqbalance /vendor/bin/msm_irqbalance -f /system/vendor/etc/msm_irqbalance.conf
+#    class core
+#    user root
+#    group root
+#    disabled
 
 service vendor.msm_irqbal_lb /vendor/bin/msm_irqbalance -f /system/vendor/etc/msm_irqbalance_little_big.conf
     class core
