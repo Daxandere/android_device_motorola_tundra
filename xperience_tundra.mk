@@ -29,3 +29,6 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
 XPERIENCE_MAINTAINER := Daxandere
 WITH_GMS := true
 EXTRA_UDFPS_ANIMATIONS := true
+
+# Avoid Soong partition mismatch with vendor/motorola/tundra prebuilt vendor.qti.hardware.fm@1.0
+PRODUCT_SOURCE_ROOT_DIRS += -vendor/xperience/interfaces/qcom/fm/1.0
