@@ -10,6 +10,6 @@
 
     <overlay
         android:targetPackage="com.android.systemui"
-        android:isStatic="false"
+        android:isStatic="true"
         android:priority="10" />
 </manifest>
