@@ -13,8 +13,6 @@ $(call inherit-product, device/motorola/tundra/device.mk)
 # Inherit common LineageOS configurations
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
-# MindTheGapps (Android 17 / cinnamonbun)
-$(call inherit-product-if-exists, vendor/gapps/arm64/arm64-vendor.mk)
 
 PRODUCT_NAME := lineage_tundra
 PRODUCT_DEVICE := tundra
@@ -26,3 +24,9 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
     BuildDesc="tundra_g-user 14 U1SJS34.2-92-10-9 40971b-55161 release-keys" \
     BuildFingerprint=motorola/tundra_g/tundra:14/U1SJS34.2-92-10-9/40971b-55161:user/release-keys \
     DeviceProduct=tundra_g
+
+PRODUCT_GMS_CLIENTID_BASE := android-motorola
+
+# Evolution X flags
+WITH_GMS := true
+EVO_BUILD_TYPE := Unofficial
