@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 The PixelOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="app_name">Ajustes del dispositivo</string>
+
+    <string name="low_light_refresh_rate_title">Frecuencia de actualización con poca luz</string>
+    <string name="low_light_refresh_rate_footer">Cuando la pantalla tiene poco brillo, se mantiene en esta frecuencia de actualización para evitar parpadeos. Una frecuencia más baja consume menos batería.</string>
+    <string name="refresh_rate_hz"><xliff:g id="rate" example="90">%d</xliff:g> Hz</string>
+</resources>
