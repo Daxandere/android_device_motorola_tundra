@@ -93,6 +93,7 @@
     </Settings>
     <Decoders>
         <!-- C2 decoders -->
+        <!-- Disabled to avoid Venus HFI_EVENT_SYS_ERROR: c2.qti.avc.decoder
         <MediaCodec name="c2.qti.avc.decoder" type="video/avc" rank="2048">
             <Alias name="OMX.qcom.video.decoder.avc"/>
             <Limit name="size" min="96x96" max="4096x2176" />
@@ -109,6 +110,8 @@
             <Limit name="performance-point-1920x1080" value="240" />
             <Limit name="performance-point-1280x720" value="480" />
         </MediaCodec>
+        -->
+        <!-- Disabled to avoid Venus HFI_EVENT_SYS_ERROR: c2.qti.avc.decoder.low_latency
         <MediaCodec name="c2.qti.avc.decoder.low_latency" type="video/avc" rank="2048">
             <Alias name="OMX.qcom.video.decoder.avc.low_latency"/>
             <Limit name="size" min="96x96" max="4096x2176" />
@@ -127,6 +130,7 @@
             <Limit name="performance-point-1920x1080" value="240" />
             <Limit name="performance-point-1280x720" value="480" />
         </MediaCodec>
+        -->
         <MediaCodec name="c2.qti.avc.decoder.secure" type="video/avc" >
             <Alias name="OMX.qcom.video.decoder.avc.secure"/>
             <Limit name="size" min="96x96" max="4096x2176" />
@@ -143,6 +147,7 @@
             <Limit name="performance-point-4096x2304" value="30" />
             <Limit name="performance-point-3840x2160" value="60" />
         </MediaCodec>
+        <!-- Disabled to avoid Venus HFI_EVENT_SYS_ERROR: c2.qti.hevc.decoder
         <MediaCodec name="c2.qti.hevc.decoder" type="video/hevc" >
             <Alias name="OMX.qcom.video.decoder.hevc"/>
             <Limit name="size" min="96x96" max="4096x2176" />
@@ -159,6 +164,8 @@
             <Limit name="performance-point-1920x1080" value="240" />
             <Limit name="performance-point-1280x720" value="480" />
         </MediaCodec>
+        -->
+        <!-- Disabled to avoid Venus HFI_EVENT_SYS_ERROR: c2.qti.hevc.decoder.low_latency
         <MediaCodec name="c2.qti.hevc.decoder.low_latency" type="video/hevc" >
             <Alias name="OMX.qcom.video.decoder.hevc.low_latency"/>
             <Limit name="size" min="96x96" max="4096x2176" />
@@ -176,6 +183,7 @@
             <Limit name="performance-point-1920x1080" value="240" />
             <Limit name="performance-point-1280x720" value="480" />
         </MediaCodec>
+        -->
         <MediaCodec name="c2.qti.hevc.decoder.secure" type="video/hevc" >
             <Alias name="OMX.qcom.video.decoder.hevc.secure"/>
             <Limit name="size" min="96x96" max="4096x2176" />
@@ -192,6 +200,7 @@
             <Limit name="performance-point-4096x2304" value="30" />
             <Limit name="performance-point-3840x2160" value="60" />
         </MediaCodec>
+        <!-- Disabled to avoid Venus HFI_EVENT_SYS_ERROR: c2.qti.vp9.decoder
         <MediaCodec name="c2.qti.vp9.decoder" type="video/x-vnd.on2.vp9" >
             <Alias name="OMX.qcom.video.decoder.vp9"/>
             <Limit name="size" min="96x96" max="4096x2176" />
@@ -206,6 +215,7 @@
             <Limit name="performance-point-4096x2304" value="30" />
             <Limit name="performance-point-3840x2160" value="60" />
         </MediaCodec>
+        -->
         <MediaCodec name="c2.qti.vp9.decoder.secure" type="video/x-vnd.on2.vp9" >
             <Alias name="OMX.qcom.video.decoder.vp9.secure"/>
             <Limit name="size" min="96x96" max="4096x2176" />
