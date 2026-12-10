@@ -68,6 +68,9 @@ DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
 DEVICE_MATRIX_FILE := hardware/qcom-caf/common/compatibility_matrix.xml
 DEVICE_MANIFEST_FILE += $(DEVICE_PATH)/configs/hidl/manifest.xml
 
+# Dolby
+include hardware/dolby/BoardConfig.mk
+
 # Inherit from proprietary files
 include vendor/motorola/tundra/BoardConfigVendor.mk
 

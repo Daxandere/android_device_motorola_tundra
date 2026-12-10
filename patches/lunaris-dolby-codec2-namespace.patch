@@ -1,0 +1,250 @@
+diff --git a/Android.bp b/Android.bp
+index 187b71f..26cdeb1 100644
+--- a/Android.bp
++++ b/Android.bp
+@@ -147,40 +147,6 @@ cc_prebuilt_binary {
+ 	soc_specific: true,
+ }
+ 
+-cc_prebuilt_library_shared {
+-	name: "libcodec2_soft_ac4dec",
+-	owner: "xiaomi",
+-	strip: {
+-		none: true,
+-	},
+-	target: {
+-		android_arm64: {
+-			srcs: ["proprietary/vendor/lib64/libcodec2_soft_ac4dec.so"],
+-			shared_libs: ["libhidlbase", "vendor.dolby.hardware.dms@2.0", "libdeccfg", "libstagefright_foundation-v33", "libcutils", "libbase", "liblog", "libcodec2", "libcodec2_vndk", "libutils", "libcodec2_soft_dolby", "libcodec2_store_dolby", "libc++", "libc", "libm", "libdl", ],
+-		},
+-	},
+-	compile_multilib: "64",
+-	prefer: true,
+-	soc_specific: true,
+-}
+-
+-cc_prebuilt_library_shared {
+-	name: "libcodec2_soft_ddpdec",
+-	owner: "xiaomi",
+-	strip: {
+-		none: true,
+-	},
+-	target: {
+-		android_arm64: {
+-			srcs: ["proprietary/vendor/lib64/libcodec2_soft_ddpdec.so"],
+-			shared_libs: ["libhidlbase", "vendor.dolby.hardware.dms@2.0", "libdeccfg", "libstagefright_foundation-v33", "libcutils", "libbase", "liblog", "libcodec2", "libcodec2_vndk", "libutils", "libcodec2_soft_dolby", "libcodec2_store_dolby", "libc++", "libc", "libm", "libdl", ],
+-		},
+-	},
+-	compile_multilib: "64",
+-	prefer: true,
+-	soc_specific: true,
+-}
+-
+ cc_prebuilt_library_shared {
+ 	name: "libcodec2_soft_dolby",
+ 	owner: "xiaomi",
+@@ -198,23 +164,6 @@ cc_prebuilt_library_shared {
+ 	soc_specific: true,
+ }
+ 
+-cc_prebuilt_library_shared {
+-	name: "libcodec2_store_dolby",
+-	owner: "xiaomi",
+-	strip: {
+-		none: true,
+-	},
+-	target: {
+-		android_arm64: {
+-			srcs: ["proprietary/vendor/lib64/libcodec2_store_dolby.so"],
+-			shared_libs: ["libbase", "liblog", "libcodec2", "libcodec2_vndk", "libutils", "libc++", "libc", "libm", "libdl", ],
+-		},
+-	},
+-	compile_multilib: "64",
+-	prefer: true,
+-	soc_specific: true,
+-}
+-
+ cc_prebuilt_library_shared {
+ 	name: "libdeccfg",
+ 	owner: "xiaomi",
+@@ -232,24 +181,6 @@ cc_prebuilt_library_shared {
+ 	soc_specific: true,
+ }
+ 
+-cc_prebuilt_binary {
+-	name: "vendor.dolby.media.c2@1.0-service",
+-	owner: "xiaomi",
+-	target: {
+-		android_arm64: {
+-			srcs: ["proprietary/vendor/bin/hw/vendor.dolby.media.c2@1.0-service"],
+-			shared_libs: ["libshim_dolby", "libbase", "liblog", "libcodec2", "libutils", "android.hardware.media.c2@1.0", "android.hardware.media.c2@1.1", "android.hardware.media.c2@1.2", "libcodec2_hidl@1.0", "libcodec2_hidl@1.1", "libcodec2_hidl@1.2", "libcodec2_vndk", "libhidlbase", "libavservices_minijail", "libbinder", "libcodec2_store_dolby", "libc++", "libc", "libm", "libdl", ],
+-		},
+-	},
+-	compile_multilib: "64",
+-	strip: {
+-		none: true,
+-	},
+-	prefer: true,
+-	relative_install_path: "hw",
+-	soc_specific: true,
+-}
+-
+ cc_prebuilt_library_shared {
+ 	name: "libdlbvol",
+ 	owner: "xiaomi",
+@@ -360,3 +291,24 @@ cc_prebuilt_library_shared {
+ 	soc_specific: true,
+ }
+ 
++
++filegroup {
++    name: "dolby_codec2_blob_0",
++    srcs: ["proprietary/vendor/lib64/libcodec2_soft_ac4dec.so"],
++}
++
++filegroup {
++    name: "dolby_codec2_blob_1",
++    srcs: ["proprietary/vendor/lib64/libcodec2_soft_ddpdec.so"],
++}
++
++filegroup {
++    name: "dolby_codec2_blob_2",
++    srcs: ["proprietary/vendor/lib64/libcodec2_store_dolby.so"],
++}
++
++filegroup {
++    name: "dolby_codec2_blob_3",
++    srcs: ["proprietary/vendor/bin/hw/vendor.dolby.media.c2@1.0-service"],
++}
++
+diff --git a/BoardConfig.mk b/BoardConfig.mk
+index a6546f9..f23aea3 100644
+--- a/BoardConfig.mk
++++ b/BoardConfig.mk
+@@ -12,5 +12,8 @@ BOARD_VENDOR_SEPOLICY_DIRS += $(DOLBY_PATH)/sepolicy/vendor
+ # HIDL / VINTF
+ DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += $(DOLBY_PATH)/dolby_framework_matrix.xml
+ DEVICE_MANIFEST_FILE += \
+-    $(DOLBY_PATH)/vendor.dolby.hardware.dms@2.0-service.xml \
+-    $(DOLBY_PATH)/vendor.dolby.media.c2.xml
++    $(DOLBY_PATH)/vendor.dolby.hardware.dms@2.0-service.xml
++
++ifneq ($(TARGET_PRODUCT),lineage_tundra)
++DEVICE_MANIFEST_FILE += $(DOLBY_PATH)/vendor.dolby.media.c2.xml
++endif
+diff --git a/codec2/Android.bp b/codec2/Android.bp
+new file mode 100644
+index 0000000..be543cf
+--- /dev/null
++++ b/codec2/Android.bp
+@@ -0,0 +1,72 @@
++soong_namespace {
++    imports: ["hardware/dolby"],
++}
++
++cc_prebuilt_library_shared {
++	name: "libcodec2_soft_ac4dec",
++	owner: "xiaomi",
++	strip: {
++		none: true,
++	},
++	target: {
++		android_arm64: {
++			srcs: [":dolby_codec2_blob_0"],
++			shared_libs: ["libhidlbase", "vendor.dolby.hardware.dms@2.0", "libdeccfg", "libstagefright_foundation-v33", "libcutils", "libbase", "liblog", "libcodec2", "libcodec2_vndk", "libutils", "libcodec2_soft_dolby", "libcodec2_store_dolby", "libc++", "libc", "libm", "libdl", ],
++		},
++	},
++	compile_multilib: "64",
++	prefer: true,
++	soc_specific: true,
++}
++
++cc_prebuilt_library_shared {
++	name: "libcodec2_soft_ddpdec",
++	owner: "xiaomi",
++	strip: {
++		none: true,
++	},
++	target: {
++		android_arm64: {
++			srcs: [":dolby_codec2_blob_1"],
++			shared_libs: ["libhidlbase", "vendor.dolby.hardware.dms@2.0", "libdeccfg", "libstagefright_foundation-v33", "libcutils", "libbase", "liblog", "libcodec2", "libcodec2_vndk", "libutils", "libcodec2_soft_dolby", "libcodec2_store_dolby", "libc++", "libc", "libm", "libdl", ],
++		},
++	},
++	compile_multilib: "64",
++	prefer: true,
++	soc_specific: true,
++}
++
++cc_prebuilt_library_shared {
++	name: "libcodec2_store_dolby",
++	owner: "xiaomi",
++	strip: {
++		none: true,
++	},
++	target: {
++		android_arm64: {
++			srcs: [":dolby_codec2_blob_2"],
++			shared_libs: ["libbase", "liblog", "libcodec2", "libcodec2_vndk", "libutils", "libc++", "libc", "libm", "libdl", ],
++		},
++	},
++	compile_multilib: "64",
++	prefer: true,
++	soc_specific: true,
++}
++
++cc_prebuilt_binary {
++	name: "vendor.dolby.media.c2@1.0-service",
++	owner: "xiaomi",
++	target: {
++		android_arm64: {
++			srcs: [":dolby_codec2_blob_3"],
++			shared_libs: ["libshim_dolby", "libbase", "liblog", "libcodec2", "libutils", "android.hardware.media.c2@1.0", "android.hardware.media.c2@1.1", "android.hardware.media.c2@1.2", "libcodec2_hidl@1.0", "libcodec2_hidl@1.1", "libcodec2_hidl@1.2", "libcodec2_vndk", "libhidlbase", "libavservices_minijail", "libbinder", "libcodec2_store_dolby", "libc++", "libc", "libm", "libdl", ],
++		},
++	},
++	compile_multilib: "64",
++	strip: {
++		none: true,
++	},
++	prefer: true,
++	relative_install_path: "hw",
++	soc_specific: true,
++}
+diff --git a/dolby.mk b/dolby.mk
+index 647c0ea..76e0e0c 100644
+--- a/dolby.mk
++++ b/dolby.mk
+@@ -116,8 +116,6 @@ PRODUCT_COPY_FILES += \
+     $(DOLBY_PATH)/proprietary/vendor/etc/init/vendor.dolby.hardware.dms@2.0-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.dolby.hardware.dms@2.0-service.rc \
+ 
+ # Codec2 (Dolby)
+-PRODUCT_COPY_FILES += \
+-    $(DOLBY_PATH)/proprietary/vendor/etc/init/vendor.dolby.media.c2@1.0-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.dolby.media.c2@1.0-service.rc \
+ 
+ PRODUCT_PACKAGES += \
+     libdapparamstorage \
+@@ -127,13 +125,20 @@ PRODUCT_PACKAGES += \
+     liboem_specific \
+     vendor.dolby.hardware.dms@2.0-impl \
+     vendor.dolby.hardware.dms@2.0-service \
+-    libcodec2_soft_ac4dec \
+-    libcodec2_soft_ddpdec \
+     libcodec2_soft_dolby \
+-    libcodec2_store_dolby \
+     libdeccfg \
+-    vendor.dolby.media.c2@1.0-service \
+     libdlbvol \
+     libswdap \
+     libswgamedap \
+     libswvqe \
++
++ifneq ($(TARGET_PRODUCT),lineage_tundra)
++PRODUCT_SOONG_NAMESPACES += $(DOLBY_PATH)/codec2
++PRODUCT_PACKAGES += \
++    libcodec2_soft_ac4dec \
++    libcodec2_soft_ddpdec \
++    libcodec2_store_dolby \
++    vendor.dolby.media.c2@1.0-service
++PRODUCT_COPY_FILES += \
++    $(DOLBY_PATH)/proprietary/vendor/etc/init/vendor.dolby.media.c2@1.0-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.dolby.media.c2@1.0-service.rc
++endif
