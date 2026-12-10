@@ -166,6 +166,8 @@ PRODUCT_PACKAGES += \
 # Dolby
 TARGET_INCLUDES_OEM_App := true
 PRODUCT_SOURCE_ROOT_DIRS += -device/motorola/tundra/hardware/dolby
+# Codec2 comes from the vendor tree on tundra
+DOLBY_VENDOR_CODEC2 := true
 $(call inherit-product, hardware/dolby/dolby.mk)
 
 # Enable project quotas and casefolding for emulated storage without sdcardfs
