@@ -107,9 +107,9 @@ PRODUCT_VENDOR_PROPERTIES += \
     vendor.audio.dolby.ds2.hardbypass=false \
     vendor.audio.dolby.ds2.enabled=false
 
-# Remove Packages for Dolby Support
-PRODUCT_PACKAGES += \
-    RemovePackagesDolby
+# Remove Packages for Dolby Support (not defined in this tree)
+# PRODUCT_PACKAGES += \
+#     RemovePackagesDolby
 
 # DSP Volume Synchronizer
 PRODUCT_PACKAGES += \
