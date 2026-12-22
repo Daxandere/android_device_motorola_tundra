@@ -22,7 +22,7 @@ volume index from 0 to 100.
         <point>0,-3300</point>
         <point>33,-2100</point>
         <point>66,-1000</point>
-        <point>100,-350</point>
+        <point>100,-600</point>
     </volume>
     <volume stream="AUDIO_STREAM_VOICE_CALL" deviceCategory="DEVICE_CATEGORY_EARPIECE"
                                              ref="DEFAULT_VOICE_VOLUME_CURVE"/>
