@@ -19,4 +19,7 @@
 <resources>
     <!-- Default for Settings.Global.DEVICE_NAME $1=MODEL-->
     <string name="def_device_name_simple">motorola edge 30 fusion</string>
+
+    <!-- Allow non-resizable apps in multi-window / desktop mode -->
+    <bool name="def_enable_non_resizable_multi_window">true</bool>
 </resources>

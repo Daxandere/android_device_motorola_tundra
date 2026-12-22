@@ -1,13 +1,20 @@
 # Audio
 af.fast_track_multiplier=1
 audio.deep_buffer.media=true
-audio.offload.disable=false
+audio.offload.disable=true
 audio.offload.gapless.enabled=false
 audio.offload.min.duration.secs=60
 audio.offload.video=false
+audio.sys.mute.latency.factor=2
+audio.sys.noisy.broadcast.delay=500
+audio.sys.offload.pstimeout.secs=3
+audio.sys.routing.latency=0
 media.aac_51_output_enabled=true
+persist.audio.endcall.delay=250
 ro.af.client_heap_size_kbyte=7168
 ro.audio.monitorWindowRotation=true
+ro.audio.relative_volume=true
+ro.config.vc_call_vol_steps=8
 
 # Carrier
 ro.opa.device_model_id=motorola-tundra
@@ -29,8 +36,7 @@ persist.data.df.mux_count=8
 persist.data.df.ul_mode=5
 
 # Display
-debug.sf.disable_backpressure=1
-debug.sf.enable_hwc_vds=1
+debug.sf.enable_hwc_vds=0
 ro.sf.blurs_are_expensive=1
 
 # DPM

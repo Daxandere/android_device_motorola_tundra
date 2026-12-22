@@ -657,4 +657,9 @@
 
     <!-- Report OverScroller flings to the flingboost service -->
     <bool name="config_flingBoost">true</bool>
+
+    <!-- Native Desktop Mode on external displays -->
+    <bool name="config_isDesktopModeSupported">true</bool>
+    <bool name="config_isDesktopModeDevOptionSupported">true</bool>
+    <bool name="config_enterDesktopByDefaultOnFreeformDisplay">true</bool>
 </resources>
