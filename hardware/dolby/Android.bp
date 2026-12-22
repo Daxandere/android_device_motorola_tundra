@@ -262,6 +262,7 @@ android_app_import {
 	},
 	privileged: true,
 	system_ext_specific: true,
+	overrides: ["AudioFX", "MusicFX"],
 }
 
 android_app_import {
