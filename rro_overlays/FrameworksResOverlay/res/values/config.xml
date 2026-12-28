@@ -603,8 +603,8 @@
     <string translatable="false" name="config_mainBuiltInDisplayCutout">M -31,0 L -31,95 L 31,95 L 31,0 Z</string>
 
     <!-- Height of the status bar -->
-    <dimen name="status_bar_height_default">115.0px</dimen>
-    <dimen name="status_bar_height_portrait">115.0px</dimen>
+    <dimen name="status_bar_height_default">46dp</dimen>
+    <dimen name="status_bar_height_portrait">46dp</dimen>
     <dimen name="status_bar_height_landscape">14dip</dimen>
 
     <!-- Radius of the software rounded corners. -->
@@ -662,4 +662,5 @@
     <bool name="config_isDesktopModeSupported">true</bool>
     <bool name="config_isDesktopModeDevOptionSupported">true</bool>
     <bool name="config_enterDesktopByDefaultOnFreeformDisplay">true</bool>
+    <bool name="config_showHomeBehindDesktop">true</bool>
 </resources>
