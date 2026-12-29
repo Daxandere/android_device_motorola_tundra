@@ -12,8 +12,10 @@ import android.os.UserHandle
 import android.util.Log
 
 /**
- * Shows the TurboPower 68W charging label the way stock does: Moto's SystemUI shows
- * "68W" when the mmi_charger POWER_SUPPLY_POWER_WATT uevent on the battery supply is 68.
+ * Controls the generic "TurboPower" charging label overlays when the mmi_charger
+ * POWER_SUPPLY_POWER_WATT uevent on the battery supply reports 68.
+ * The fixed "68W" suffix was removed in 3ef795b; overlays now show "TurboPower"
+ * without distinguishing wattage.
  */
 object TurboPowerLabel : UEventObserver() {
     private const val TAG = "TurboPowerLabel"
