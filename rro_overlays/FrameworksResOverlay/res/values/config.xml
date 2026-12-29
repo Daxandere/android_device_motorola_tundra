@@ -395,7 +395,8 @@
          to maximize power savings but not all devices support it.
          Refer to autosuspend.h for details.
     -->
-    <!-- Con false, el auto-suspend solo se permite con el panel en STATE_OFF; evita s2idle en STATE_DOZE que apaga el panel NT37701 (sin LP1/LP2). -->
+    <!-- Con false, el auto-suspend solo se permite con el panel en STATE_OFF; evita s2idle en STATE_DOZE que apaga el panel NT37701 (sin LP1/LP2).
+         Con el AOD continuo encendido el SoC no entra en s2idle mientras el panel esté en DOZE, así que consume más batería; el AOD viene apagado por defecto (config_dozeAlwaysOnEnabled=false). -->
     <bool name="config_powerDecoupleAutoSuspendModeFromDisplay">false</bool>
 
     <!-- Power Management: Specifies whether to decouple the interactive state of the
