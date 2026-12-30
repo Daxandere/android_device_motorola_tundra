@@ -1,0 +1,44 @@
+From a4bbb7a1bcb3b69e8b1e4271faa6058c810c5397 Mon Sep 17 00:00:00 2001
+From: Daxandere <daxandere@users.noreply.github.com>
+Date: Mon, 28 Dec 2026 23:03:23 +0000
+Subject: [PATCH] SystemUI: fix external display crash in View and
+ GlobalActionsDialogLite
+
+---
+ core/java/android/view/View.java                            | 6 ++++--
+ .../systemui/globalactions/GlobalActionsDialogLite.java     | 2 +-
+ 2 files changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/core/java/android/view/View.java b/core/java/android/view/View.java
+index ba7fc7cd4..b185915c4 100644
+--- a/core/java/android/view/View.java
++++ b/core/java/android/view/View.java
+@@ -23007,8 +23007,10 @@ public class View implements Drawable.Callback, KeyEvent.Callback,
+      * @see #onMovedToDisplay(int, Configuration)
+      */
+     void dispatchMovedToDisplay(Display display, Configuration config) {
+-        mAttachInfo.mDisplay = display;
+-        mAttachInfo.mDisplayState = display.getState();
++        if (mAttachInfo != null) {
++            mAttachInfo.mDisplay = display;
++            mAttachInfo.mDisplayState = display.getState();
++        }
+         onMovedToDisplay(display.getDisplayId(), config);
+     }
+ 
+diff --git a/packages/SystemUI/src/com/android/systemui/globalactions/GlobalActionsDialogLite.java b/packages/SystemUI/src/com/android/systemui/globalactions/GlobalActionsDialogLite.java
+index 183899c13..741c3f089 100644
+--- a/packages/SystemUI/src/com/android/systemui/globalactions/GlobalActionsDialogLite.java
++++ b/packages/SystemUI/src/com/android/systemui/globalactions/GlobalActionsDialogLite.java
+@@ -233,7 +233,7 @@ public class GlobalActionsDialogLite implements DialogInterface.OnDismissListene
+     // See NotificationManagerService.LONG_DELAY
+     private static final int TOAST_VISIBLE_TIME = 3500;
+ 
+-    private static final int DIALOG_WINDOW_TYPE = TYPE_STATUS_BAR_SUB_PANEL;
++    private static final int DIALOG_WINDOW_TYPE = WindowManager.LayoutParams.TYPE_VOLUME_OVERLAY;
+ 
+     private static final String SETTINGS_KEY_USE_COMPOSE_DIALOG = "global_actions_use_compose_dialog";
+ 
+-- 
+2.43.0
+
